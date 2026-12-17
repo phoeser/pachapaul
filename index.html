@@ -93,8 +93,12 @@ footer a{color:var(--muted)}
 
 <section id="video"><div class="wrap">
   <h2>Videos</h2>
-  <p class="sub">Musikvideos auf YouTube – ein Klick öffnet das Video.</p>
+  <p class="sub">Musikvideos – ein Klick öffnet das Video.</p>
   <div class="vgrid">
+    <div class="video" id="direct-and-online" style="background:#000;scroll-margin-top:90px">
+      <video src="media/direct-and-online.mp4" poster="img/video-direct-and-online.jpg" controls preload="none" playsinline style="width:100%;display:block;aspect-ratio:16/9"></video>
+      <p style="margin:0;padding:10px 14px;font-size:15px"><b style="position:static;padding:0;background:none">Direct and Online (Dream Team) · Karaoke zum Mitsingen (neu)</b></p>
+    </div>
     <a class="video" href="https://youtu.be/oLFHJpQ_ppM" target="_blank" rel="noopener">
       <img src="https://i.ytimg.com/vi/oLFHJpQ_ppM/hqdefault.jpg" alt="Musikvideo Mango Maduro" style="aspect-ratio:16/9;object-fit:cover">
       <span><i>▶</i></span><b>Mango Maduro (neu)</b>
@@ -167,6 +171,7 @@ const ALBEN=[
  ['sessions-1','Sessions, Vol. 1','Sessions','2026','2UlKgazVxdEWr1D8J16YYo']
 ];
 const SINGLES=[
+ ['direct-and-online','Direct and Online (Dream Team)','Single · Roots Reggae · Englisch','Neu · Karaoke-Video','#direct-and-online'],
  ['reggaeton-de-sudamerica','Mango Maduro','Single · Reggaeton · Spanisch','Neu · Auf YouTube','https://youtu.be/oLFHJpQ_ppM'],
  ['dos-cafes','Dos Cafés','Single · Reggaeton · Spanisch','Neu · Auf YouTube','https://youtu.be/Y2nG0Af9d6k'],
  ['no-place-for-hate','No Place for Hate','Single · Roots Reggae · Englisch','Neu · Auf YouTube','https://youtu.be/woQkxXi8Vuw'],
@@ -177,8 +182,8 @@ const SINGLES=[
  ['todavia','Todavía No Está Escrito','Single · Ballade · Spanisch','September 2026','1zWZJBWRqwrZujVN8K9ebx']
 ];
 const card=([img,t,g,d,id])=>{
- const inner=`<img src="img/${img}.jpg" alt="Cover ${t}" loading="lazy"><div><h3>${t}</h3><p>${g}</p><span class="tag">${id?d+(id.startsWith('http')?' ↗':' · Anhören ↗'):d}</span></div>`;
- return id?`<a class="album" href="${id.startsWith('http')?id:S+id}" target="_blank" rel="noopener">${inner}</a>`:`<div class="album soon">${inner}</div>`;
+ const inner=`<img src="img/${img}.jpg" alt="Cover ${t}" loading="lazy"><div><h3>${t}</h3><p>${g}</p><span class="tag">${id?d+(id.startsWith('#')?' ▶':id.startsWith('http')?' ↗':' · Anhören ↗'):d}</span></div>`;
+ return id?(id.startsWith('#')?`<a class="album" href="${id}">${inner}</a>`:`<a class="album" href="${id.startsWith('http')?id:S+id}" target="_blank" rel="noopener">${inner}</a>`):`<div class="album soon">${inner}</div>`;
 };
 document.getElementById('albums').innerHTML=ALBEN.map(card).join('');
 document.getElementById('singlegrid').innerHTML=SINGLES.map(card).join('');
